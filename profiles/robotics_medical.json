@@ -1,0 +1,86 @@
+{
+  "_file_path": "profiles/robotics_medical.json",
+  "profile_id": "robotics_medical",
+  "domain_id": 1,
+  "display_name": "High-Precision Surgical and Robotic Actuator Profile",
+  "description": "Prioritizes ultra-low deterministic cycle jitter and conservative actuator authority for surgical robotics and precision medical motion stages on QNX 8.0.",
+  "baseline_weights": {
+    "w_thermal": 0.25,
+    "w_memory": 0.20,
+    "w_cpu": 0.15,
+    "w_latency": 0.40
+  },
+  "blend_alpha": 0.30,
+  "jitter_ceiling_ns": 50000,
+  "recommended_poll_interval_ns": 1000000,
+  "nominal_pid_gains": {
+    "kp": 3.40,
+    "ki": 0.45,
+    "kd": 0.18
+  },
+  "safe_hold_pid_bounds": {
+    "kp_safe_hold": 1.25,
+    "ki_safe_hold": 0.15,
+    "kd_safe_hold": 0.05,
+    "kp_min_envelope": 0.50,
+    "kp_max_envelope": 5.50,
+    "ki_min_envelope": 0.05,
+    "ki_max_envelope": 1.20,
+    "kd_min_envelope": 0.02,
+    "kd_max_envelope": 0.60
+  },
+  "thermal_envelope": {
+    "temp_base_celsius": 35.0,
+    "temp_warning_celsius": 60.0,
+    "temp_max_celsius": 75.0,
+    "drift_slope_warning_c_per_s": 1.20
+  },
+  "auditor_thresholds": {
+    "observation_window_cycles": 10,
+    "max_omega_degradation": 0.10,
+    "max_thermal_slope_delta_c_per_s": 1.00,
+    "rollback_cooldown_cycles": 15
+  },
+  "context_adaptation": {
+    "THERMAL_DRIFT_WARNING": {
+      "delta_w_thermal": 0.12,
+      "delta_w_memory": -0.04,
+      "delta_w_cpu": -0.03,
+      "delta_w_latency": -0.05,
+      "kp_scale": 0.82,
+      "ki_scale": 0.85,
+      "kd_scale": 1.05,
+      "poll_interval_ns": 4000000
+    },
+    "MEMORY_PRESSURE_RISING": {
+      "delta_w_thermal": -0.03,
+      "delta_w_memory": 0.14,
+      "delta_w_cpu": -0.03,
+      "delta_w_latency": -0.08,
+      "kp_scale": 0.95,
+      "ki_scale": 0.95,
+      "kd_scale": 1.00,
+      "poll_interval_ns": 5000000
+    },
+    "JITTER_TURBULENCE": {
+      "delta_w_thermal": -0.05,
+      "delta_w_memory": -0.05,
+      "delta_w_cpu": -0.03,
+      "delta_w_latency": 0.13,
+      "kp_scale": 0.90,
+      "ki_scale": 0.80,
+      "kd_scale": 1.25,
+      "poll_interval_ns": 2000000
+    },
+    "SAFE_HOLD_RECOVERY": {
+      "delta_w_thermal": 0.05,
+      "delta_w_memory": 0.00,
+      "delta_w_cpu": -0.05,
+      "delta_w_latency": 0.00,
+      "kp_scale": 0.70,
+      "ki_scale": 0.65,
+      "kd_scale": 1.10,
+      "poll_interval_ns": 5000000
+    }
+  }
+}

@@ -1,0 +1,1084 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QNX Sovereign Multi-Variable Fabric — Autonomous AI Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .hero-bg {
+      background: radial-gradient(circle at 20% 15%, #1e293b 0%, #0b1120 55%, #060913 100%);
+    }
+    .tab-active {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- TOP STATUS BAR -->
+  <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium text-white">QNX OS 8.0 Microkernel (procnto-smp-instr)</span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline font-mono text-slate-400">SQLite WAL: sovereign_rules.db</span>
+      </div>
+      <div class="flex items-center gap-3 font-mono">
+        <span id="top-mode-badge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          MODE 0: SOVEREIGN_OPTIMAL
+        </span>
+        <span class="text-slate-400">Omega: <strong id="top-omega" class="text-white">0.3120</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold shadow-sm">
+          Q8
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight">QNX Sovereign Fabric</div>
+          <div class="text-[11px] text-slate-500 font-medium">Open-Variable Multi-Agent Co-Pilot</div>
+        </div>
+      </div>
+
+      <!-- 5 Primary Navigation Tabs: Home, Dashboard, Workflows, Scientific, Guide -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent transition">
+          Home
+        </button>
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent transition">
+          Dashboard
+        </button>
+        <button onclick="switchTab('workflows')" id="nav-workflows" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent transition">
+          Workflows
+        </button>
+        <button onclick="switchTab('scientific')" id="nav-scientific" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent transition">
+          Scientific
+        </button>
+        <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent transition">
+          Guide
+        </button>
+      </nav>
+
+      <!-- Quick Action Pill -->
+      <div class="hidden md:flex items-center gap-2">
+        <button onclick="switchTab('dashboard')" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+          Live Telemetry Console
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: HOME (HERO + QUICK RULE INJECTOR + ARCHITECTURAL SNAPSHOT)     -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="tab-view">
+    <!-- Dark Navy Hero Banner inspired by reference UI -->
+    <section class="hero-bg text-white pt-12 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium mb-6">
+          <span>QNX Global Hackathon 2026</span>
+          <span>•</span>
+          <span>Zero-Camouflage Hardware Polarization + SQLite Open-Variable AI</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Autonomous Sovereign Co-Pilot for<br />
+          <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+            Real-Time Control, AI Agents &amp; Open Rules
+          </span>
+        </h1>
+
+        <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Unrestricted multi-agent Python AI backed by hot-reloadable SQLite regulations on Cores 2–3,
+          mathematically governed by a deterministic 1 ms QNX OS 8.0 microkernel safety envelope on Cores 0–1.
+        </p>
+
+        <!-- Floating White Command & Variable Quick-Inject Card -->
+        <div class="mt-8 bg-white text-slate-900 rounded-2xl shadow-2xl p-4 sm:p-6 text-left max-w-4xl mx-auto border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Domain Profile:</span>
+              <button onclick="selectProfile('Robotics & Medical')" id="prof-rob" class="prof-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">
+                Robotics &amp; Medical
+              </button>
+              <button onclick="selectProfile('SDV & Mobility')" id="prof-sdv" class="prof-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                SDV &amp; Mobility
+              </button>
+              <button onclick="selectProfile('Smart Parking Gate')" id="prof-prk" class="prof-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                Smart Parking &amp; RFID Gate
+              </button>
+            </div>
+            <span id="active-profile-label" class="text-xs font-mono text-indigo-600 font-semibold">Active: Robotics &amp; Medical</span>
+          </div>
+
+          <!-- Instant Open-Variable SQLite Injector -->
+          <form onsubmit="quickAddVariable(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Open Variable Key</label>
+              <input id="hero-var-key" type="text" placeholder="e.g. regulation_strictness" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Value</label>
+              <input id="hero-var-val" type="number" step="0.01" value="0.85" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="sm:col-span-4 flex items-end">
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+                + Hot-Inject to SQLite AI
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Jump Pills -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Zero-recompilation hot reload via <code class="font-mono text-slate-700">/tmp/sovereign/sovereign_rules.db</code></span>
+            <div class="flex gap-2">
+              <button onclick="switchTab('dashboard')" class="text-blue-600 font-semibold hover:underline">Open Live Process &rarr;</button>
+              <button onclick="switchTab('workflows')" class="text-indigo-600 font-semibold hover:underline">Inspect AI Agents &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Fabric Snapshot Cards (Clean Light Cards) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Hardware-Polarized Execution Zones</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Verified QNX 8.0 Sovereign Fabric Snapshot</h2>
+            <p class="text-sm text-slate-500 mt-1">Physical SMP core pinning via <code class="font-mono">ThreadCtl(_NTO_TCTL_RUNMASK)</code> &amp; lock-free POSIX shared memory.</p>
+          </div>
+          <button onclick="switchTab('dashboard')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+            Launch Full Process Monitor &rarr;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Zone 0: Central Sovereign</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">Core 0 • FIFO 60</div>
+            <p class="text-xs text-slate-600 mt-1"><code class="font-mono">mlockall()</code> + 5 ms Minkowski Evaluator &amp; <code class="font-mono">/dev/sovereign/fabric</code></p>
+          </div>
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Zone 1: Critical Actuator</div>
+            <div class="text-2xl font-extrabold text-emerald-900 mt-2">Core 1 • FIFO 45</div>
+            <p class="text-xs text-emerald-800 mt-1">Hard real-time 1 ms PID loop &amp; <code class="font-mono">/dev/sovereign/plant</code> (64 MiB cap)</p>
+          </div>
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-5">
+            <div class="text-xs font-semibold text-indigo-700 uppercase">Zones 2–3: Cognitive AI</div>
+            <div class="text-2xl font-extrabold text-indigo-900 mt-2">Cores 2–3 • 3 Agents</div>
+            <p class="text-xs text-indigo-800 mt-1">Observer &rarr; Synthesizer &rarr; Auditor + SQLite WAL store (128 MiB cap)</p>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-5">
+            <div class="text-xs font-semibold text-amber-700 uppercase">Open SQLite Rules</div>
+            <div id="home-rule-count" class="text-2xl font-extrabold text-amber-900 mt-2">5 Vars / 4 Rules</div>
+            <p class="text-xs text-amber-800 mt-1">Context-unbound dynamic rules hot-reloaded with zero C recompilation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: DASHBOARD (LIVE PROCESS, MINKOWSKI CURVES, FAULTS & SQLITE)    -->
+  <!-- ===================================================================== -->
+  <main id="view-dashboard" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Top Control & Fault Injection Header -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h2 class="text-lg font-bold text-slate-900">Live Kernel Process &amp; Multi-Variable Telemetry</h2>
+        </div>
+        <p id="dash-backend-line" class="text-xs text-slate-500 mt-0.5 font-mono">
+          Backend: <span id="backend-mode-label">connecting...</span> | Eval Cycles: <span id="eval-cycles">0</span> | Crit 1ms Cycles: <span id="crit-cycles">0</span>
+        </p>
+        <p id="dash-action-status" class="text-[11px] text-indigo-600 font-mono mt-0.5">Live QNX 8.0 telemetry stream ready.</p>
+      </div>
+
+      <!-- Fault Injection Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="triggerScenario('thermal')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
+          Inject Thermal Ramp
+        </button>
+        <button onclick="triggerScenario('overrule')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-semibold transition">
+          Inject Out-of-Bounds AI
+        </button>
+        <button onclick="triggerScenario('crash')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 text-xs font-semibold transition">
+          Simulate AI SIGKILL
+        </button>
+        <button onclick="triggerScenario('reset')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+          Reset Optimal Baseline
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Hardware Polarization Zone Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Core 0 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Core 0: Central Sovereign</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-50 text-blue-700 border border-blue-200">0x01 | FIFO 60</span>
+        </div>
+        <div class="mt-4 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Memory Lock</span><span class="font-mono font-semibold">mlockall(CURRENT|FUTURE)</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Cycle Period</span><span class="font-mono font-semibold">5.00 ms</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Central Stress (&Psi;<sub>0</sub>)</span><span id="psi-0" class="font-mono font-bold text-slate-900">0.2410</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Overrule Counter</span><span id="overrule-count" class="font-mono font-bold text-rose-600">0</span></div>
+        </div>
+      </div>
+
+      <!-- Core 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Core 1: Critical 1ms Cell</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">0x02 | FIFO 45</span>
+        </div>
+        <div class="mt-4 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">1ms Loop Status</span><span class="font-mono font-semibold text-emerald-700">ACTIVE (LOCKED)</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Plant Temp</span><span id="plant-temp" class="font-mono font-semibold">36.40 &deg;C</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Critical Stress (&Psi;<sub>1</sub>)</span><span id="psi-1" class="font-mono font-bold text-slate-900">0.3120</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Approved PID (Kp/Ki/Kd)</span><span id="approved-pid" class="font-mono font-semibold text-blue-700">1.28 / 0.16 / 0.05</span></div>
+        </div>
+      </div>
+
+      <!-- Cores 2-3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Cores 2–3: Cognitive AI</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-purple-50 text-purple-700 border border-purple-200">0x0C | OTHER 15</span>
+        </div>
+        <div class="mt-4 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Cell Liveness</span><span id="ai-liveness" class="font-mono font-bold text-emerald-700">ACTIVE (3 AGENTS)</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Observer Context</span><span id="ai-context" class="font-mono font-semibold">NOMINAL_ADAPTIVE</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Cognitive Stress (&Psi;<sub>2</sub>)</span><span id="psi-2" class="font-mono font-bold text-slate-900">0.1950</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Accepted Proposals</span><span id="accepted-proposals" class="font-mono font-bold text-indigo-700">18</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Canvas Stress Chart + Open-Variable SQLite Manager -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Minkowski Stress Canvas -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Multi-Variable Minkowski Stress Curves (L4 Norm, p = 4.0)</h3>
+            <p class="text-xs text-slate-500">Real-time trajectory of &Omega;<sub>global</sub>, &Psi;<sub>critical</sub>, and &Psi;<sub>cognitive</sub></p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-mono">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></i> &Omega;<sub>global</sub></span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></i> &Psi;<sub>critical</sub></span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></i> &Psi;<sub>cognitive</sub></span>
+          </div>
+        </div>
+        <div class="w-full h-64 bg-slate-950 rounded-xl p-2 border border-slate-800">
+          <canvas id="stress-canvas" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <!-- SQLite Open-Variable & Rule Live Store -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">SQLite Open-Variable &amp; Rule Store</h3>
+              <p class="text-xs text-slate-500 font-mono">sovereign_rules.db (WAL Mode • Hot-Reload)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Live Sync
+            </span>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="py-2 px-3 font-semibold">Variable Key</th>
+                  <th class="py-2 px-3 font-semibold">Value</th>
+                  <th class="py-2 px-3 font-semibold">Domain</th>
+                  <th class="py-2 px-3 font-semibold text-right">Controls</th>
+                </tr>
+              </thead>
+              <tbody id="sqlite-var-tbody" class="divide-y divide-slate-100 font-mono">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <form onsubmit="dashboardAddVariable(event)" class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+          <input id="dash-var-key" type="text" placeholder="new_rule_var" required
+            class="flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="dash-var-val" type="number" step="0.01" value="0.75" required
+            class="w-20 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="dash-var-dom" type="text" placeholder="domain" value="custom"
+            class="w-24 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+            Upsert
+          </button>
+        </form>
+        <p id="var-op-status" class="text-[11px] font-mono text-slate-500 mt-2">SQLite WAL hot-reload active.</p>
+      </div>
+    </div>
+
+    <!-- Adaptive Regulatory Rules Quick Console on Dashboard -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Adaptive Regulatory Rules (SQLite WAL: <code class="font-mono">adaptive_rules</code>)</h3>
+          <p class="text-xs text-slate-500">Supports multi-variable expressions (<code class="font-mono">AND/OR</code>, <code class="font-mono">temp_c</code>, <code class="font-mono">psi_1</code>, <code class="font-mono">omega_global</code>, <code class="font-mono">jitter_ns</code>) and structured actions (<code class="font-mono">ADD</code>, <code class="font-mono">MULTIPLY</code>, <code class="font-mono">CLAMP_MAX</code>, <code class="font-mono">SET</code>).</p>
+        </div>
+        <span id="rule-op-status" class="text-xs font-mono text-indigo-600">Rules synced.</span>
+      </div>
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="py-2 px-3 font-semibold">Rule ID</th>
+              <th class="py-2 px-3 font-semibold">Condition Expression</th>
+              <th class="py-2 px-3 font-semibold">Target</th>
+              <th class="py-2 px-3 font-semibold">Action / Value</th>
+              <th class="py-2 px-3 font-semibold text-right">Controls</th>
+            </tr>
+          </thead>
+          <tbody id="sqlite-rule-tbody" class="divide-y divide-slate-100 font-mono">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+      <form onsubmit="dashboardAddRule(event)" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <input id="dash-rule-id" type="text" placeholder="R06_THERMAL_CLAMP" required class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+        <input id="dash-rule-expr" type="text" placeholder="temp_c >= 65.0 AND regulation_strictness >= 0.5" required class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+        <select id="dash-rule-param" class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+          <option value="kp">kp</option>
+          <option value="ki">ki</option>
+          <option value="kd">kd</option>
+          <option value="w_thermal">w_thermal</option>
+          <option value="w_memory">w_memory</option>
+          <option value="w_cpu">w_cpu</option>
+          <option value="w_latency">w_latency</option>
+          <option value="poll_interval_ns">poll_interval_ns</option>
+        </select>
+        <select id="dash-rule-mode" class="sm:col-span-1 px-2 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+          <option value="ADD">ADD</option>
+          <option value="MULTIPLY">MULTIPLY</option>
+          <option value="CLAMP_MAX">CLAMP_MAX</option>
+          <option value="SET">SET</option>
+        </select>
+        <input id="dash-rule-delta" type="number" step="0.01" value="-0.25" required class="sm:col-span-1 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+        <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+          + Add Rule
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: WORKFLOWS (3 MUTUAL AI AGENTS + GATEKEEPER NEGOTIATION FLOW)   -->
+  <!-- ===================================================================== -->
+  <main id="view-workflows" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Mutual Multi-Agent Pipeline &amp; Post-AI Interlock</span>
+      <h2 class="text-2xl font-bold text-slate-900 mt-1">Open-Variable AI Reasoning &amp; Deterministic Governance Workflow</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Every 10 ms on Cores 2–3, three specialized micro-agents evaluate open SQLite variables and negotiate control updates with Core 0 via a lock-free C11 seqlock.
+      </p>
+
+      <!-- 4-Stage Pipeline Visual Cards -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-5">
+          <div class="text-xs font-bold text-sky-700 uppercase">Step 1 • Cores 2–3</div>
+          <h3 class="text-base font-bold text-slate-900 mt-1">1. Context Observer</h3>
+          <p id="wf-obs-reason" class="text-xs text-slate-600 mt-2 leading-relaxed font-mono">
+            Reads 4D hardware telemetry (I_T, I_M, I_C, I_L) and hot-reloads active rows from SQLite open_variables.
+          </p>
+          <div id="wf-obs-out" class="mt-3 pt-2 border-t border-sky-200/70 text-[11px] font-mono text-sky-900">
+            Regime: NOMINAL_STEADY
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">
+          <div class="text-xs font-bold text-indigo-700 uppercase">Step 2 • Cores 2–3</div>
+          <h3 class="text-base font-bold text-slate-900 mt-1">2. Policy Synthesizer</h3>
+          <p id="wf-syn-reason" class="text-xs text-slate-600 mt-2 leading-relaxed font-mono">
+            Evaluates adaptive_rules expressions and synthesizes optimal PID gains (Kp, Ki, Kd) and weights w_i.
+          </p>
+          <div id="wf-syn-out" class="mt-3 pt-2 border-t border-indigo-200/70 text-[11px] font-mono text-indigo-900">
+            Proposed PID: Kp=1.25 Ki=0.15 Kd=0.05
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-purple-200 bg-purple-50/60 p-5">
+          <div class="text-xs font-bold text-purple-700 uppercase">Step 3 • Cores 2–3</div>
+          <h3 class="text-base font-bold text-slate-900 mt-1">3. Continuity Auditor</h3>
+          <p id="wf-aud-reason" class="text-xs text-slate-600 mt-2 leading-relaxed font-mono">
+            Verifies rule compliance and compares post-adaptation jitter/thermal slope; triggers automatic rollback if stability degrades.
+          </p>
+          <div id="wf-aud-out" class="mt-3 pt-2 border-t border-purple-200/70 text-[11px] font-mono text-purple-900">
+            Verdict: STABLE (PASS)
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+          <div class="text-xs font-bold text-emerald-700 uppercase">Step 4 • Core 0 (FIFO 60)</div>
+          <h3 class="text-base font-bold text-slate-900 mt-1">4. Core 0 Gatekeeper</h3>
+          <p id="wf-gate-reason" class="text-xs text-slate-600 mt-2 leading-relaxed font-mono">
+            Enforces physical safety envelope in C11. Accepts safe proposals or overrules out-of-bounds values within 5 ms.
+          </p>
+          <div id="wf-gate-out" class="mt-3 pt-2 border-t border-emerald-200/70 text-[11px] font-mono text-emerald-900">
+            Approved PID: Kp=1.25 | APPROVED_BASELINE
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Mutual Audit Log Table -->
+      <div class="mt-8">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Recent Mutual Negotiation &amp; SQLite Audit Trail (<code class="font-mono">adaptation_audit_log</code>)</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold">Proposal ID</th>
+                <th class="py-2.5 px-4 font-semibold">Active SQLite Rules</th>
+                <th class="py-2.5 px-4 font-semibold">Synthesizer Proposed Kp</th>
+                <th class="py-2.5 px-4 font-semibold">Auditor Check</th>
+                <th class="py-2.5 px-4 font-semibold">Core 0 Gatekeeper Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-tbody" class="divide-y divide-slate-100 font-mono">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: SCIENTIFIC (MINKOWSKI L4 MATH + INTERACTIVE STRESS CALCULATOR) -->
+  <!-- ===================================================================== -->
+  <main id="view-scientific" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Mathematical Continuity Formulation</span>
+      <h2 class="text-2xl font-bold text-slate-900 mt-1">Non-Linear Minkowski L<sub>4</sub> Multi-Variable Stress Model</h2>
+      <p class="text-sm text-slate-600 mt-2 max-w-3xl">
+        Arithmetic averaging masks dangerous single-variable spikes (e.g., thermal runaway at 98% while RAM and CPU are idle).
+        Core 0 blends a weighted linear baseline with a Minkowski <strong>L<sub>4</sub></strong> norm (<em>p</em> = 4) to guarantee rapid detection of any localized anomaly:
+      </p>
+
+      <div class="mt-5 p-4 rounded-xl bg-slate-900 text-sky-300 font-mono text-xs sm:text-sm overflow-x-auto">
+        &Psi;_k = &alpha; &middot; (w_T&middot;I_T + w_M&middot;I_M + w_C&middot;I_C + w_L&middot;I_L) + (1 - &alpha;) &middot; (I_T^4 + I_M^4 + I_C^4 + I_L^4)^(1/4)
+      </div>
+
+      <!-- Interactive Minkowski Calculator (inspired by reference Live Calculator) -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 p-6 rounded-2xl border border-slate-200">
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Interactive Minkowski Continuity Simulator</h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>Thermal Index (I<sub>T</sub>)</span><span id="calc-it-val" class="font-mono font-bold">0.30</span>
+            </div>
+            <input id="calc-it" type="range" min="0" max="1" step="0.01" value="0.30" oninput="recalcMinkowski()" class="w-full accent-blue-600" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>Memory Pressure Index (I<sub>M</sub>)</span><span id="calc-im-val" class="font-mono font-bold">0.20</span>
+            </div>
+            <input id="calc-im" type="range" min="0" max="1" step="0.01" value="0.20" oninput="recalcMinkowski()" class="w-full accent-blue-600" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>CPU Saturation Index (I<sub>C</sub>)</span><span id="calc-ic-val" class="font-mono font-bold">0.25</span>
+            </div>
+            <input id="calc-ic" type="range" min="0" max="1" step="0.01" value="0.25" oninput="recalcMinkowski()" class="w-full accent-blue-600" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>Cycle Jitter Deviation Index (I<sub>L</sub>)</span><span id="calc-il-val" class="font-mono font-bold">0.15</span>
+            </div>
+            <input id="calc-il" type="range" min="0" max="1" step="0.01" value="0.15" oninput="recalcMinkowski()" class="w-full accent-blue-600" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Computed Governance Output</div>
+          <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
+            <span class="text-xs text-slate-600">Weighted Linear Sum</span>
+            <span id="calc-linear" class="font-mono text-sm font-semibold text-slate-800">0.2250</span>
+          </div>
+          <div class="flex justify-between items-baseline border-b border-slate-100 pb-2">
+            <span class="text-xs text-slate-600">Minkowski L<sub>4</sub> Norm</span>
+            <span id="calc-l4" class="font-mono text-sm font-semibold text-indigo-700">0.3358</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <span class="text-sm font-bold text-slate-900">Resulting Stress (&Psi;<sub>k</sub>)</span>
+            <span id="calc-psi" class="font-mono text-2xl font-extrabold text-blue-600">0.2970</span>
+          </div>
+          <div class="pt-2">
+            <span id="calc-mode-pill" class="inline-block w-full text-center py-2 px-3 rounded-xl text-xs font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              MODE 0: SOVEREIGN_OPTIMAL
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: GUIDE (CODELAB & REPRODUCIBLE QNX 8.0 RUNBOOK)                 -->
+  <!-- ===================================================================== -->
+  <main id="view-guide" class="tab-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Developer Codelab &amp; Reproducibility Runbook</span>
+      <h2 class="text-2xl font-bold text-slate-900 mt-1">Running QNX Sovereign Multi-Variable Fabric on QNX OS 8.0</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Follow these four reproducible steps to cross-compile with <code class="font-mono">qcc</code>, boot QNX 8.0 SMP, inspect live Resource Managers, and test Open-Variable AI adaptation.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-xs font-bold text-blue-600 uppercase">Step 1 • Cross-Compile &amp; Smoke Gate</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Build x86_64 &amp; aarch64 ELFs via qcc</h3>
+          <pre class="mt-3 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">.\scripts\build_qnx.ps1
+python scripts/smoke_gate.py</pre>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-xs font-bold text-indigo-600 uppercase">Step 2 • Boot &amp; Deploy to QNX 8.0</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Launch QEMU SMP &amp; Pin 3 Execution Zones</h3>
+          <pre class="mt-3 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">.\scripts\run_qemu.ps1 -Headless
+.\scripts\deploy_and_verify.ps1 -SshPort 2222</pre>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-xs font-bold text-purple-600 uppercase">Step 3 • Live Open-Variable AI &amp; UI</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Stream Telemetry &amp; Hot-Edit SQLite Rules</h3>
+          <pre class="mt-3 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">python scripts/telemetry_dashboard.py `
+  --mode qnx-ssh --ssh-port 2222 --port 8080</pre>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-xs font-bold text-rose-600 uppercase">Step 4 • 4-Act Determinism Verification</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Verify Overrule &amp; AI SIGKILL Survival</h3>
+          <pre class="mt-3 p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">python scripts/fault_injector.py `
+  --mode qnx-ssh --port 2222</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- DARK FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 mt-16 border-t border-slate-800 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="text-white font-bold">QNX Sovereign Multi-Variable Fabric</span>
+        <span class="mx-2">•</span>
+        <span>Built natively on QNX OS 8.0 (<code class="font-mono text-slate-300">procnto-smp-instr</code>)</span>
+      </div>
+      <div class="font-mono text-slate-500">
+        MIT Open-Source • Zero-Camouflage Charter V2.1
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE STATE & CANVAS ENGINE -->
+  <script>
+    // Navigation Tab Switcher
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('tab-active');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      if (tabId === 'dashboard') {
+        resizeCanvas();
+      }
+    }
+
+    // Domain Profile Selector
+    function selectProfile(name) {
+      document.getElementById('active-profile-label').textContent = 'Active: ' + name;
+      document.querySelectorAll('.prof-pill').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      event.target.classList.add('bg-slate-900', 'text-white');
+    }
+
+    // Live API Mode Detection (connects to telemetry_dashboard.py; graceful fallback if opened standalone)
+    let liveApiConnected = false;
+    let lastSqliteSig = '';
+
+    // Standalone preview fallback state (used only when HTTP API is unreachable)
+    const fallbackVariables = [
+      { var_key: 'regulation_strictness', var_value: 0.75, domain_tag: 'regulatory_compliance', min_bound: 0.0, max_bound: 1.0 },
+      { var_key: 'ambient_safety_margin', var_value: 0.65, domain_tag: 'thermal_envelope', min_bound: 0.1, max_bound: 1.0 },
+      { var_key: 'actuator_precision_bias', var_value: 0.60, domain_tag: 'robotics_control', min_bound: 0.0, max_bound: 1.0 },
+      { var_key: 'gate_throughput_quota', var_value: 0.80, domain_tag: 'smart_infrastructure', min_bound: 0.1, max_bound: 1.0 },
+      { var_key: 'thermal_derating_factor', var_value: 0.50, domain_tag: 'thermal_envelope', min_bound: 0.0, max_bound: 1.0 }
+    ];
+    const fallbackRules = [
+      { rule_id: 'R01_STRICT_REG_KP_DAMP', condition_expr: 'regulation_strictness >= 0.70 AND i_thermal >= 0.25', target_param: 'kp', action_mode: 'ADD', adjustment_delta: -0.35, enabled: true },
+      { rule_id: 'R02_THERMAL_WEIGHT_BOOST', condition_expr: 'thermal_derating_factor >= 0.45 AND temp_c >= 50.0', target_param: 'w_thermal', action_mode: 'ADD', adjustment_delta: 0.12, enabled: true },
+      { rule_id: 'R03_PRECISION_BIAS_KP', condition_expr: 'actuator_precision_bias >= 0.55 AND omega_global < 0.65', target_param: 'kp', action_mode: 'MULTIPLY', adjustment_delta: 1.12, enabled: true },
+      { rule_id: 'R04_AMBIENT_MARGIN_KD', condition_expr: 'ambient_safety_margin >= 0.60 AND temp_slope_c_per_s > 0.20', target_param: 'kd', action_mode: 'ADD', adjustment_delta: 0.08, enabled: true },
+      { rule_id: 'R05_THROUGHPUT_LATENCY_WEIGHT', condition_expr: 'gate_throughput_quota >= 0.75 AND (i_latency >= 0.30 OR jitter_ns > 500000)', target_param: 'w_latency', action_mode: 'ADD', adjustment_delta: 0.10, enabled: true }
+    ];
+    const fallbackAudit = [
+      { proposal_id: 1, active_rules_count: 5, proposed_kp: 1.31, approved_kp: 1.25, auditor_verdict: 'STABLE (PASS)', gatekeeper_verdict: 'APPROVED_WITH_RULES' }
+    ];
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fillDashVar(key, val, dom) {
+      document.getElementById('dash-var-key').value = key;
+      document.getElementById('dash-var-val').value = val;
+      document.getElementById('dash-var-dom').value = dom;
+    }
+
+    function renderSqliteState(vars, rules, logs) {
+      const sig = JSON.stringify({ v: vars, r: rules, a: logs.slice(0, 10) });
+      if (sig === lastSqliteSig) return;
+      lastSqliteSig = sig;
+
+      const enabledCount = rules.filter(r => r.enabled).length;
+      document.getElementById('home-rule-count').textContent = `${vars.length} Vars / ${enabledCount} Active Rules`;
+
+      const vBody = document.getElementById('sqlite-var-tbody');
+      vBody.innerHTML = vars.length ? vars.map(v => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-semibold text-slate-800">${escHtml(v.var_key)}</td>
+          <td class="py-2 px-3 text-blue-700 font-bold">${Number(v.var_value).toFixed(2)}</td>
+          <td class="py-2 px-3 text-slate-500">${escHtml(v.domain_tag || 'custom')}</td>
+          <td class="py-2 px-3 text-right whitespace-nowrap">
+            <button onclick="fillDashVar('${escHtml(v.var_key)}', ${Number(v.var_value)}, '${escHtml(v.domain_tag || 'custom')}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">Edit</button>
+            <button onclick="deleteSqlVariable('${escHtml(v.var_key)}')" class="ml-1 px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Del</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" class="py-3 px-3 text-slate-400">No open variables in SQLite.</td></tr>';
+
+      const rBody = document.getElementById('sqlite-rule-tbody');
+      rBody.innerHTML = rules.length ? rules.map(r => `
+        <tr class="hover:bg-slate-50 ${r.enabled ? '' : 'opacity-55'}">
+          <td class="py-2 px-3 font-semibold text-slate-800">${escHtml(r.rule_id)}</td>
+          <td class="py-2 px-3 text-slate-600">${escHtml(r.condition_expr)}</td>
+          <td class="py-2 px-3 text-indigo-700 font-semibold">${escHtml(r.target_param)}</td>
+          <td class="py-2 px-3 text-slate-800">${escHtml(r.action_mode || 'ADD')} (${Number(r.adjustment_delta) >= 0 && (r.action_mode || 'ADD') === 'ADD' ? '+' : ''}${Number(r.adjustment_delta).toFixed(2)})</td>
+          <td class="py-2 px-3 text-right whitespace-nowrap">
+            <button onclick="toggleSqlRule('${escHtml(r.rule_id)}', ${!r.enabled})" class="px-2 py-0.5 rounded text-[11px] font-semibold ${r.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.enabled ? 'ON' : 'OFF'}</button>
+            <button onclick="deleteSqlRule('${escHtml(r.rule_id)}')" class="ml-1 px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Del</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-3 px-3 text-slate-400">No adaptive rules configured.</td></tr>';
+
+      const auditBody = document.getElementById('audit-log-tbody');
+      auditBody.innerHTML = logs.length ? logs.slice(0, 12).map(a => {
+        const verdict = a.gatekeeper_verdict || a.verdict || 'SYNCED';
+        const isOverruled = verdict.includes('OVERRULE');
+        const matchedCnt = (a.matched_rules || a.triggered_rules || []).length;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 font-bold text-slate-900">#${a.proposal_id}</td>
+            <td class="py-2.5 px-4 text-slate-600">${matchedCnt}/${a.active_rules_count || 0} matched</td>
+            <td class="py-2.5 px-4 text-indigo-700 font-semibold">${Number(a.proposed_kp || 0).toFixed(3)} &rarr; ${Number(a.approved_kp || 0).toFixed(3)}</td>
+            <td class="py-2.5 px-4 text-slate-700">${escHtml(a.auditor_verdict || 'STABLE (PASS)')}</td>
+            <td class="py-2.5 px-4 font-bold ${isOverruled ? 'text-rose-600' : 'text-emerald-700'}">${escHtml(verdict)}</td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="5" class="py-3 px-4 text-slate-400">Waiting for negotiation audit events...</td></tr>';
+    }
+
+    async function upsertSqlVariable(key, val, dom) {
+      const cleanKey = key.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+      if (!cleanKey || Number.isNaN(val)) return;
+      const st = document.getElementById('var-op-status');
+      if (st) st.textContent = `Writing ${cleanKey}=${val} to SQLite WAL...`;
+      if (liveApiConnected) {
+        try {
+          const res = await fetch('/api/variables', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'upsert', var_key: cleanKey, var_value: val, domain_tag: dom || 'custom', min_bound: 0.0, max_bound: 10.0 })
+          });
+          const j = await res.json();
+          if (st) st.textContent = j.ok ? `Hot-reloaded ${cleanKey}=${val} in sovereign_rules.db` : `Error: ${j.error}`;
+          return;
+        } catch (err) {
+          if (st) st.textContent = `API error: ${err}`;
+        }
+      }
+      const ex = fallbackVariables.find(v => v.var_key === cleanKey);
+      if (ex) { ex.var_value = val; ex.domain_tag = dom || ex.domain_tag; }
+      else fallbackVariables.unshift({ var_key: cleanKey, var_value: val, domain_tag: dom || 'custom', min_bound: 0.0, max_bound: 10.0 });
+      renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+    }
+
+    async function deleteSqlVariable(key) {
+      const st = document.getElementById('var-op-status');
+      if (liveApiConnected) {
+        try {
+          const res = await fetch('/api/variables', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'delete', var_key: key })
+          });
+          const j = await res.json();
+          if (st) st.textContent = j.ok ? `Deleted ${key} from SQLite WAL` : `Error: ${j.error}`;
+          return;
+        } catch (err) {
+          if (st) st.textContent = `API error: ${err}`;
+        }
+      }
+      const idx = fallbackVariables.findIndex(v => v.var_key === key);
+      if (idx >= 0) fallbackVariables.splice(idx, 1);
+      renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+    }
+
+    async function dashboardAddRule(e) {
+      e.preventDefault();
+      const rid = document.getElementById('dash-rule-id').value.trim();
+      const expr = document.getElementById('dash-rule-expr').value.trim();
+      const param = document.getElementById('dash-rule-param').value;
+      const mode = document.getElementById('dash-rule-mode').value;
+      const delta = parseFloat(document.getElementById('dash-rule-delta').value);
+      const st = document.getElementById('rule-op-status');
+      if (!rid || !expr || Number.isNaN(delta)) return;
+      if (st) st.textContent = `Saving rule ${rid}...`;
+      if (liveApiConnected) {
+        try {
+          const res = await fetch('/api/rules', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'upsert', rule_id: rid, rule_name: rid, condition_expr: expr, target_param: param, action_mode: mode, adjustment_delta: delta, priority: 90, enabled: true })
+          });
+          const j = await res.json();
+          if (st) st.textContent = j.ok ? `Saved rule ${rid} (${mode}) to SQLite WAL` : `Error: ${j.error}`;
+          if (j.ok) document.getElementById('dash-rule-id').value = '';
+          return;
+        } catch (err) {
+          if (st) st.textContent = `API error: ${err}`;
+        }
+      }
+      fallbackRules.unshift({ rule_id: rid, condition_expr: expr, target_param: param, action_mode: mode, adjustment_delta: delta, enabled: true });
+      renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+    }
+
+    async function toggleSqlRule(rid, enabled) {
+      const st = document.getElementById('rule-op-status');
+      if (liveApiConnected) {
+        try {
+          const res = await fetch('/api/rules', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'toggle', rule_id: rid, enabled: enabled })
+          });
+          const j = await res.json();
+          if (st) st.textContent = j.ok ? `Rule ${rid} -> ${enabled ? 'ENABLED' : 'DISABLED'}` : `Error: ${j.error}`;
+          return;
+        } catch (err) {
+          if (st) st.textContent = `API error: ${err}`;
+        }
+      }
+      const r = fallbackRules.find(x => x.rule_id === rid);
+      if (r) r.enabled = enabled;
+      renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+    }
+
+    async function deleteSqlRule(rid) {
+      const st = document.getElementById('rule-op-status');
+      if (liveApiConnected) {
+        try {
+          const res = await fetch('/api/rules', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'delete', rule_id: rid })
+          });
+          const j = await res.json();
+          if (st) st.textContent = j.ok ? `Deleted rule ${rid}` : `Error: ${j.error}`;
+          return;
+        } catch (err) {
+          if (st) st.textContent = `API error: ${err}`;
+        }
+      }
+      const idx = fallbackRules.findIndex(x => x.rule_id === rid);
+      if (idx >= 0) fallbackRules.splice(idx, 1);
+      renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+    }
+
+    function quickAddVariable(e) {
+      e.preventDefault();
+      const k = document.getElementById('hero-var-key').value;
+      const v = parseFloat(document.getElementById('hero-var-val').value);
+      upsertSqlVariable(k, v, 'custom');
+      document.getElementById('hero-var-key').value = '';
+      switchTab('dashboard');
+    }
+
+    function dashboardAddVariable(e) {
+      e.preventDefault();
+      const k = document.getElementById('dash-var-key').value;
+      const v = parseFloat(document.getElementById('dash-var-val').value);
+      const dom = document.getElementById('dash-var-dom').value || 'custom';
+      upsertSqlVariable(k, v, dom);
+      document.getElementById('dash-var-key').value = '';
+    }
+
+    // Live Fault-Injection Dispatcher (POST /api/inject)
+    const ACTION_MAP = {
+      thermal: 'inject_thermal',
+      overrule: 'inject_bad_ai',
+      crash: 'simulate_ai_crash',
+      reset: 'reset_baseline'
+    };
+
+    async function triggerScenario(next) {
+      const act = ACTION_MAP[next] || next;
+      const st = document.getElementById('dash-action-status');
+      if (st) st.textContent = `Dispatching ${act} to QNX 8.0...`;
+      try {
+        const res = await fetch('/api/inject', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: act })
+        });
+        const j = await res.json();
+        if (st) st.textContent = j.ok ? `Executed: ${j.detail}` : `Fault dispatch error: ${j.error}`;
+      } catch (err) {
+        if (st) st.textContent = `Standalone preview mode (no live /api/inject server): ${err}`;
+      }
+    }
+
+    // Minkowski Interactive Calculator
+    function recalcMinkowski() {
+      const it = parseFloat(document.getElementById('calc-it').value);
+      const im = parseFloat(document.getElementById('calc-im').value);
+      const ic = parseFloat(document.getElementById('calc-ic').value);
+      const il = parseFloat(document.getElementById('calc-il').value);
+
+      document.getElementById('calc-it-val').textContent = it.toFixed(2);
+      document.getElementById('calc-im-val').textContent = im.toFixed(2);
+      document.getElementById('calc-ic-val').textContent = ic.toFixed(2);
+      document.getElementById('calc-il-val').textContent = il.toFixed(2);
+
+      const linear = 0.30 * it + 0.20 * im + 0.20 * ic + 0.30 * il;
+      const l4 = Math.pow(Math.pow(it, 4) + Math.pow(im, 4) + Math.pow(ic, 4) + Math.pow(il, 4), 0.25);
+      const psi = 0.35 * linear + 0.65 * l4;
+
+      document.getElementById('calc-linear').textContent = linear.toFixed(4);
+      document.getElementById('calc-l4').textContent = l4.toFixed(4);
+      document.getElementById('calc-psi').textContent = psi.toFixed(4);
+
+      const pill = document.getElementById('calc-mode-pill');
+      if (psi >= 0.88) {
+        pill.textContent = 'MODE 3: DETERMINISTIC_SAFE_HOLD';
+        pill.className = 'inline-block w-full text-center py-2 px-3 rounded-xl text-xs font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      } else if (psi >= 0.70) {
+        pill.textContent = 'MODE 2: POLARITY_SHEDDING';
+        pill.className = 'inline-block w-full text-center py-2 px-3 rounded-xl text-xs font-mono font-bold bg-amber-50 text-amber-800 border border-amber-200';
+      } else if (psi >= 0.45) {
+        pill.textContent = 'MODE 1: PREEMPTIVE_BALANCING';
+        pill.className = 'inline-block w-full text-center py-2 px-3 rounded-xl text-xs font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200';
+      } else {
+        pill.textContent = 'MODE 0: SOVEREIGN_OPTIMAL';
+        pill.className = 'inline-block w-full text-center py-2 px-3 rounded-xl text-xs font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+    }
+
+    // Canvas Renderer
+    const historyOmega = Array.from({ length: 64 }, () => 0.0);
+    const historyCrit = Array.from({ length: 64 }, () => 0.0);
+    const historyCog = Array.from({ length: 64 }, () => 0.0);
+    const canvas = document.getElementById('stress-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      if (!canvas.parentElement) return;
+      canvas.width = Math.max(300, canvas.parentElement.clientWidth - 16);
+      canvas.height = Math.max(180, canvas.parentElement.clientHeight - 16);
+    }
+
+    function drawCurves() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const thresholds = [
+        { val: 0.88, color: 'rgba(244, 63, 94, 0.45)' },
+        { val: 0.70, color: 'rgba(245, 158, 11, 0.40)' },
+        { val: 0.45, color: 'rgba(56, 189, 248, 0.35)' }
+      ];
+      thresholds.forEach(t => {
+        const y = h - t.val * h;
+        ctx.strokeStyle = t.color;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      function plotSeries(arr, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        arr.forEach((v, idx) => {
+          const x = (idx / (arr.length - 1)) * w;
+          const y = h - Math.min(0.98, Math.max(0.02, v)) * h;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      plotSeries(historyCog, '#a855f7');
+      plotSeries(historyCrit, '#38bdf8');
+      plotSeries(historyOmega, '#f43f5e');
+    }
+
+    function applyTelemetryFrame(d) {
+      document.getElementById('backend-mode-label').textContent = d.backend_mode || 'qnx-ssh';
+      document.getElementById('eval-cycles').textContent = Number(d.central_cycles || 0).toLocaleString();
+      document.getElementById('crit-cycles').textContent = Number(d.critical_cycles || 0).toLocaleString();
+
+      const modeNum = Number(d.active_mode ?? 0);
+      const modeName = d.active_mode_name || 'SOVEREIGN_OPTIMAL';
+      const topBadge = document.getElementById('top-mode-badge');
+      topBadge.textContent = `MODE ${modeNum}: ${modeName}`;
+      if (modeNum >= 3) {
+        topBadge.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      } else if (modeNum === 2) {
+        topBadge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else if (modeNum === 1) {
+        topBadge.className = 'px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      } else {
+        topBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+
+      const omega = Number(d.omega_global || 0);
+      const psi0 = Number(d.psi_central || 0);
+      const psi1 = Number(d.psi_critical || 0);
+      const psi2 = Number(d.psi_cognitive || 0);
+      const temp = Number(d.temp_celsius || 36.0);
+
+      document.getElementById('top-omega').textContent = omega.toFixed(4);
+      document.getElementById('psi-0').textContent = psi0.toFixed(4);
+      document.getElementById('psi-1').textContent = psi1.toFixed(4);
+      document.getElementById('psi-2').textContent = psi2.toFixed(4);
+      document.getElementById('overrule-count').textContent = Number(d.overrule_count || 0).toLocaleString();
+      document.getElementById('plant-temp').innerHTML = `${temp.toFixed(2)} &deg;C`;
+
+      if (d.policy) {
+        document.getElementById('approved-pid').textContent =
+          `${Number(d.policy.kp).toFixed(2)} / ${Number(d.policy.ki).toFixed(2)} / ${Number(d.policy.kd).toFixed(2)}`;
+        document.getElementById('accepted-proposals').textContent = d.policy.proposal_id ?? 0;
+      }
+
+      const aiAlive = d.cognitive_state === 'ACTIVE';
+      const liveEl = document.getElementById('ai-liveness');
+      liveEl.textContent = aiAlive ? 'ACTIVE (3 AGENTS)' : 'OFFLINE_STANDBY';
+      liveEl.className = aiAlive ? 'font-mono font-bold text-emerald-700' : 'font-mono font-bold text-rose-600';
+      document.getElementById('ai-context').textContent = d.semantic_context || 'OFFLINE_STANDBY';
+
+      // Update 4-Stage Mutual Negotiation Cards in Workflows tab
+      const p = d.ai_pipeline || {};
+      if (p.observer) {
+        document.getElementById('wf-obs-reason').textContent = p.observer.reasoning || '';
+        document.getElementById('wf-obs-out').textContent = `Regime: ${p.observer.semantic_context || d.semantic_context} (${p.observer.active_variable_count ?? 0} vars)`;
+      }
+      if (p.synthesizer) {
+        document.getElementById('wf-syn-reason').textContent = p.synthesizer.reasoning || '';
+        document.getElementById('wf-syn-out').textContent =
+          `Proposed: Kp=${Number(p.synthesizer.proposed_kp || 0).toFixed(2)} Ki=${Number(p.synthesizer.proposed_ki || 0).toFixed(2)} Kd=${Number(p.synthesizer.proposed_kd || 0).toFixed(2)}`;
+      }
+      if (p.auditor) {
+        document.getElementById('wf-aud-reason').textContent = p.auditor.verdict_summary || p.auditor.reason || '';
+        document.getElementById('wf-aud-out').textContent = `Rollbacks: ${p.auditor.total_rollbacks ?? 0} | ${p.auditor.rollback_triggered ? 'ROLLBACK' : 'STABLE (PASS)'}`;
+      }
+      if (p.gatekeeper) {
+        document.getElementById('wf-gate-reason').textContent =
+          `Mode=${p.gatekeeper.active_mode || modeName} | Flags=${p.gatekeeper.overrule_flags_hex || d.overrule_flags_hex}`;
+        document.getElementById('wf-gate-out').textContent =
+          `Approved Kp=${Number(p.gatekeeper.approved_kp || 1.25).toFixed(2)} | ${p.gatekeeper.verdict || 'SYNCED'}`;
+      }
+
+      if (d.sqlite_store) {
+        renderSqliteState(
+          d.sqlite_store.variables || [],
+          d.sqlite_store.rules || [],
+          d.sqlite_store.audit_log || []
+        );
+      }
+
+      historyOmega.push(omega); historyOmega.shift();
+      historyCrit.push(psi1); historyCrit.shift();
+      historyCog.push(psi2); historyCog.shift();
+      if (!document.getElementById('view-dashboard').classList.contains('hidden')) {
+        drawCurves();
+      }
+    }
+
+    async function pollLiveTelemetry() {
+      try {
+        const res = await fetch('/api/telemetry', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json();
+        liveApiConnected = true;
+        applyTelemetryFrame(d);
+      } catch (_err) {
+        if (!liveApiConnected) {
+          document.getElementById('backend-mode-label').textContent = 'standalone-preview';
+          renderSqliteState(fallbackVariables, fallbackRules, fallbackAudit);
+        }
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      const reqTab = new URLSearchParams(window.location.search).get('tab');
+      if (reqTab && document.getElementById('view-' + reqTab)) {
+        switchTab(reqTab);
+      }
+      recalcMinkowski();
+      resizeCanvas();
+      pollLiveTelemetry();
+      setInterval(pollLiveTelemetry, 250);
+    });
+  </script>
+</body>
+</html>

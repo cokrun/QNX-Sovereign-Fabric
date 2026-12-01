@@ -1,0 +1,86 @@
+{
+  "_file_path": "profiles/sdv_mobility.json",
+  "profile_id": "sdv_mobility",
+  "domain_id": 2,
+  "display_name": "Software-Defined Vehicle Thermal and Compute Load-Balancing Profile",
+  "description": "Prioritizes thermal runway prevention, memory quota stability, and dynamic energy-saving weight adaptation for zonal automotive compute controllers on QNX 8.0.",
+  "baseline_weights": {
+    "w_thermal": 0.35,
+    "w_memory": 0.30,
+    "w_cpu": 0.20,
+    "w_latency": 0.15
+  },
+  "blend_alpha": 0.40,
+  "jitter_ceiling_ns": 200000,
+  "recommended_poll_interval_ns": 2000000,
+  "nominal_pid_gains": {
+    "kp": 2.60,
+    "ki": 0.35,
+    "kd": 0.12
+  },
+  "safe_hold_pid_bounds": {
+    "kp_safe_hold": 1.25,
+    "ki_safe_hold": 0.15,
+    "kd_safe_hold": 0.05,
+    "kp_min_envelope": 0.40,
+    "kp_max_envelope": 8.00,
+    "ki_min_envelope": 0.05,
+    "ki_max_envelope": 2.00,
+    "kd_min_envelope": 0.02,
+    "kd_max_envelope": 1.00
+  },
+  "thermal_envelope": {
+    "temp_base_celsius": 38.0,
+    "temp_warning_celsius": 68.0,
+    "temp_max_celsius": 80.0,
+    "drift_slope_warning_c_per_s": 2.20
+  },
+  "auditor_thresholds": {
+    "observation_window_cycles": 10,
+    "max_omega_degradation": 0.12,
+    "max_thermal_slope_delta_c_per_s": 1.50,
+    "rollback_cooldown_cycles": 12
+  },
+  "context_adaptation": {
+    "THERMAL_DRIFT_WARNING": {
+      "delta_w_thermal": 0.15,
+      "delta_w_memory": -0.05,
+      "delta_w_cpu": -0.05,
+      "delta_w_latency": -0.05,
+      "kp_scale": 0.75,
+      "ki_scale": 0.80,
+      "kd_scale": 1.00,
+      "poll_interval_ns": 8000000
+    },
+    "MEMORY_PRESSURE_RISING": {
+      "delta_w_thermal": -0.05,
+      "delta_w_memory": 0.15,
+      "delta_w_cpu": -0.05,
+      "delta_w_latency": -0.05,
+      "kp_scale": 0.88,
+      "ki_scale": 0.90,
+      "kd_scale": 1.00,
+      "poll_interval_ns": 6000000
+    },
+    "JITTER_TURBULENCE": {
+      "delta_w_thermal": -0.05,
+      "delta_w_memory": -0.05,
+      "delta_w_cpu": -0.02,
+      "delta_w_latency": 0.12,
+      "kp_scale": 0.92,
+      "ki_scale": 0.85,
+      "kd_scale": 1.20,
+      "poll_interval_ns": 3000000
+    },
+    "SAFE_HOLD_RECOVERY": {
+      "delta_w_thermal": 0.06,
+      "delta_w_memory": 0.02,
+      "delta_w_cpu": -0.04,
+      "delta_w_latency": -0.04,
+      "kp_scale": 0.68,
+      "ki_scale": 0.65,
+      "kd_scale": 1.05,
+      "poll_interval_ns": 7000000
+    }
+  }
+}

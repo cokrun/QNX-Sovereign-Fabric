@@ -1,0 +1,104 @@
+{
+  "_file_path": "profiles/open_variables.json",
+  "schema_version": "2.1.0",
+  "description": "Cross-domain open-variable registry and hot-reloadable regulatory rule seed for Zone 2-3 SQLite WAL Adaptive AI Engine",
+  "open_variables": [
+    {
+      "var_key": "regulation_strictness",
+      "var_value": 0.75,
+      "var_type": "float",
+      "domain_tag": "regulatory_compliance",
+      "min_bound": 0.0,
+      "max_bound": 1.0,
+      "description": "Regulatory safety strictness coefficient (0.0 permissive, 1.0 ISO-26262/IEC-62304 strict)"
+    },
+    {
+      "var_key": "ambient_safety_margin",
+      "var_value": 0.65,
+      "var_type": "float",
+      "domain_tag": "thermal_envelope",
+      "min_bound": 0.1,
+      "max_bound": 1.0,
+      "description": "Ambient thermal headroom reserve factor guiding preemptive derating"
+    },
+    {
+      "var_key": "actuator_precision_bias",
+      "var_value": 0.60,
+      "var_type": "float",
+      "domain_tag": "robotics_control",
+      "min_bound": 0.0,
+      "max_bound": 1.0,
+      "description": "Precision bias weighting proportional stiffness vs smooth damping"
+    },
+    {
+      "var_key": "gate_throughput_quota",
+      "var_value": 0.80,
+      "var_type": "float",
+      "domain_tag": "smart_infrastructure",
+      "min_bound": 0.1,
+      "max_bound": 1.0,
+      "description": "Operational throughput target quota for autonomous gate and mobility pipelines"
+    },
+    {
+      "var_key": "thermal_derating_factor",
+      "var_value": 0.50,
+      "var_type": "float",
+      "domain_tag": "thermal_envelope",
+      "min_bound": 0.0,
+      "max_bound": 1.0,
+      "description": "Adaptive gain derating multiplier engaged under rising thermal slope"
+    }
+  ],
+  "adaptive_rules": [
+    {
+      "rule_id": "R01_STRICT_REG_KP_DAMP",
+      "rule_name": "Strict Regulation Proportional Damping",
+      "condition_expr": "regulation_strictness >= 0.70 AND i_thermal >= 0.25",
+      "target_param": "kp",
+      "action_mode": "ADD",
+      "adjustment_delta": -0.35,
+      "priority": 100,
+      "enabled": 1
+    },
+    {
+      "rule_id": "R02_THERMAL_WEIGHT_BOOST",
+      "rule_name": "Thermal Derating Weight Escalation",
+      "condition_expr": "thermal_derating_factor >= 0.45 AND temp_c >= 50.0",
+      "target_param": "w_thermal",
+      "action_mode": "ADD",
+      "adjustment_delta": 0.12,
+      "priority": 95,
+      "enabled": 1
+    },
+    {
+      "rule_id": "R03_PRECISION_BIAS_KP",
+      "rule_name": "High Precision Actuator Boost",
+      "condition_expr": "actuator_precision_bias >= 0.55 AND omega_global < 0.65",
+      "target_param": "kp",
+      "action_mode": "MULTIPLY",
+      "adjustment_delta": 1.12,
+      "priority": 80,
+      "enabled": 1
+    },
+    {
+      "rule_id": "R04_AMBIENT_MARGIN_KD",
+      "rule_name": "Ambient Safety Margin Derivative Damping",
+      "condition_expr": "ambient_safety_margin >= 0.60 AND temp_slope_c_per_s > 0.20",
+      "target_param": "kd",
+      "action_mode": "ADD",
+      "adjustment_delta": 0.08,
+      "priority": 85,
+      "enabled": 1
+    },
+    {
+      "rule_id": "R05_THROUGHPUT_LATENCY_WEIGHT",
+      "rule_name": "Gate Throughput Latency Priority",
+      "condition_expr": "gate_throughput_quota >= 0.75 AND (i_latency >= 0.30 OR jitter_ns > 500000)",
+      "target_param": "w_latency",
+      "action_mode": "ADD",
+      "adjustment_delta": 0.10,
+      "priority": 75,
+      "enabled": 1
+    }
+  ]
+}
